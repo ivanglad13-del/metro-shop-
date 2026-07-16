@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Метрошоп · Команда</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      /* Фоновая картинка */
+      background-image: url('photo_2026-07-16_22-44-21.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Затемнение поверх фона для читаемости */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 0;
+    }
+
+    .metro-card {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(10, 14, 22, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 200, 0.25);
+      border-radius: 56px;
+      padding: 2.8rem 3rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 255, 200, 0.08) inset, 0 0 40px rgba(0, 255, 200, 0.15);
+      position: relative;
+      overflow: hidden;
+      transition: 0.3s;
+      z-index: 1;
+    }
+
+    .metro-card::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: conic-gradient(from 30deg at 40% 60%, rgba(0, 255, 200, 0.04), transparent 40%, transparent 70%, rgba(0, 255, 200, 0.04));
+      animation: rotateGlow 28s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .metro-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid rgba(0, 255, 200, 0.15);
+      padding-bottom: 1.6rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-icon {
+      font-size: 2.6rem;
+      color: #00ffc8;
+      filter: drop-shadow(0 0 12px #00ffc8);
+    }
+
+    .logo-text {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #c0fff0, #00ffc8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(0, 255, 200, 0.25);
+    }
+
+    .metro-badge {
+      background: rgba(0, 255, 200, 0.08);
+      padding: 0.5rem 1.6rem;
+      border-radius: 60px;
+      border: 1px solid #00ffc8;
+      color: #b0fff0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 20px rgba(0, 255, 200, 0.1);
+    }
+
+    .metro-badge i {
+      margin-right: 8px;
+      color: #00ffc8;
+    }
+
+    .shop-title {
+      font-size: 3.4rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .shop-title span {
+      background: linear-gradient(145deg, #ffffff, #a0f0e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(0, 255, 200, 0.2);
+    }
+
+    .shop-sub {
+      color: #c8ddf5;
+      font-size: 1.1rem;
+      letter-spacing: 0.4px;
+      margin: 0.2rem 0 1.8rem;
+      border-left: 3px solid #00ffc8;
+      padding-left: 1.2rem;
+      background: rgba(0, 255, 200, 0.04);
+      border-radius: 0 10px 10px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .shop-sub i {
+      color: #00ffc8;
+      margin-right: 10px;
+    }
+
+    .team-section {
+      background: rgba(0, 255, 200, 0.03);
+      border-radius: 40px;
+      padding: 1.8rem 2.2rem;
+      margin: 2rem 0 1.8rem;
+      border: 1px solid rgba(0, 255, 200, 0.06);
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(4px);
+    }
+
+    .team-section h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #d0ecff;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 0.8rem;
+    }
+
+    .team-section h3 i {
+      color: #00ffc8;
+      font-size: 2rem;
+      filter: drop-shadow(0 0 10px #00ffc8);
+    }
+
+    .team-highlight {
+      background: rgba(0, 255, 200, 0.05);
+      padding: 1.2rem 1.8rem;
+      border-radius: 30px;
+      border-left: 4px solid #00ffc8;
+      margin: 1.2rem 0 0.4rem;
+      color: #d6eaff;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .team-highlight i {
+      color: #00ffc8;
+      margin-right: 8px;
+    }
+
+    .team-highlight strong {
+      color: #00ffc8;
+      font-weight: 600;
+    }
+
+    .money-badge {
+      display: inline-block;
+      background: #00ffc8;
+      color: #0b0d10;
+      font-weight: 700;
+      padding: 0.2rem 1.4rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      margin: 0.6rem 0 0.2rem;
+      box-shadow: 0 0 30px rgba(0, 255, 200, 0.2);
+    }
+
+    .future-goods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 2.2rem 0 1.2rem;
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 255, 200, 0.01);
+      border-radius: 40px;
+      padding: 1.2rem 0.5rem;
+    }
+
+    .future-item {
+      flex: 1 1 180px;
+      background: rgba(10, 15, 22, 0.7);
+      backdrop-filter: blur(4px);
+      border: 1px dashed rgba(0, 255, 200, 0.2);
+      border-radius: 32px;
+      padding: 1.6rem 0.8rem;
+      text-align: center;
+      transition: 0.25s;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .future-item:hover {
+      border-color: #00ffc8;
+      background: rgba(0, 255, 200, 0.04);
+      transform: translateY(-5px);
+    }
+
+    .future-item i {
+      font-size: 2.6rem;
+      color: #00ffc8;
+      opacity: 0.7;
+      margin-bottom: 0.3rem;
+      filter: drop-shadow(0 0 8px #00ffc8);
+    }
+
+    .future-item h4 {
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: #c0d8f0;
+    }
+
+    .future-item p {
+      font-size: 0.85rem;
+      color: #8aaac8;
+      margin-top: 4px;
+    }
+
+    .future-note {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      color: #b0cce6;
+      background: rgba(0, 255, 200, 0.03);
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      border: 1px solid rgba(0, 255, 200, 0.06);
+      display: inline-block;
+      backdrop-filter: blur(2px);
+    }
+
+    .future-note i {
+      color: #00ffc8;
+      margin-right: 10px;
+    }
+
+    .telegram-block {
+      background: rgba(0, 255, 200, 0.04);
+      border-radius: 60px;
+      padding: 0.8rem 2rem 0.8rem 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 1.8rem 0 0.8rem;
+      border: 1px solid rgba(0, 255, 200, 0.15);
+      backdrop-filter: blur(6px);
+      transition: 0.2s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .telegram-block:hover {
+      border-color: #00ffc8;
+      box-shadow: 0 0 40px rgba(0, 255, 200, 0.1);
+    }
+
+    .telegram-block i {
+      font-size: 2.2rem;
+      color: #00ffc8;
+      filter: drop-shadow(0 0 10px #00ffc8);
+    }
+
+    .telegram-label {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: #d0e4f5;
+    }
+
+    .telegram-handle {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #b0fff0, #00ffc8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 25px rgba(0, 255, 200, 0.3);
+      letter-spacing: 0.5px;
+    }
+
+    .telegram-handle i {
+      font-size: 1.5rem;
+      margin-right: 6px;
+      -webkit-text-fill-color: initial;
+      color: #00ffc8;
+    }
+
+    .btn-copy {
+      background: transparent;
+      border: 1px solid rgba(0, 255, 200, 0.25);
+      color: #a0f0e0;
+      padding: 0.3rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-copy:hover {
+      background: #00ffc8;
+      color: #0b0d10;
+      border-color: #00ffc8;
+      box-shadow: 0 0 30px #00ffc8;
+    }
+
+    .metro-footer {
+      margin-top: 2.8rem;
+      font-size: 0.9rem;
+      color: #8aaac8;
+      border-top: 1px solid rgba(255, 255, 255, 0.02);
+      padding-top: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .metro-footer a {
+      color: #a0c0dd;
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(0, 255, 200, 0.15);
+    }
+
+    .metro-footer a:hover {
+      color: #00ffc8;
+    }
+
+    .footer-badge {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .footer-badge i {
+      color: #00ffc8;
+      opacity: 0.5;
+    }
+
+    @media (max-width: 750px) {
+      .metro-card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 36px;
+      }
+      .shop-title {
+        font-size: 2.6rem;
+      }
+      .logo-text {
+        font-size: 1.8rem;
+      }
+      .metro-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .telegram-block {
+        width: 100%;
+        justify-content: center;
+        border-radius: 40px;
+        padding: 0.8rem 1rem;
+      }
+      .telegram-handle {
+        font-size: 1.5rem;
+      }
+      .team-section {
+        padding: 1.2rem 1rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .shop-title {
+        font-size: 2rem;
+      }
+      .future-item {
+        flex: 1 1 140px;
+      }
+      .team-highlight {
+        font-size: 0.95rem;
+        padding: 0.8rem 1rem;
+      }
+    }
+
+    .fade-in {
+      animation: fadeUp 0.7s ease forwards;
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(25px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.15s; }
+    .delay-3 { animation-delay: 0.25s; }
+  </style>
+</head>
+<body>
+  <div class="metro-card fade-in">
+    <!-- шапка -->
+    <div class="metro-header">
+      <div class="logo-area">
+        <i class="fas fa-crown logo-icon"></i>
+        <span class="logo-text">METROSHOP</span>
+      </div>
+      <div class="metro-badge">
+        <i class="fas fa-star"></i> PREMIUM
+      </div>
+    </div>
+
+    <!-- заголовок -->
+    <div class="shop-title">
+      <span><i class="fas fa-subway" style="color: #00ffc8; -webkit-text-fill-color: initial; margin-right: 10px;"></i>Метрошоп</span>
+      <span style="font-size: 1.8rem; background: none; -webkit-text-fill-color: initial; color: #9aaec9;">·</span>
+      <span style="font-size: 1.8rem; background: none; -webkit-text-fill-color: initial; color: #00ffc8; font-weight: 500;">команда</span>
+    </div>
+    <div class="shop-sub">
+      <i class="fas fa-circle" style="font-size: 0.5rem; vertical-align: middle;"></i> 
+      эксклюзивное комьюнити · режим Metro Royale
+    </div>
+
+    <!-- Команда, приглашение -->
+    <div class="team-section">
+      <h3>
+        <i class="fas fa-users"></i> Стань частью команды
+      </h3>
+      <div class="team-highlight">
+        <i class="fas fa-handshake"></i> Мы ищем активных игроков и менеджеров.  
+        <strong>Ты можешь войти в состав команды Метрошоп</strong> и получать доход за участие в проекте.  
+        <span style="display: inline-block; margin-top: 6px;"><i class="fas fa-arrow-right"></i> Опыт не обязателен — важна вовлечённость.</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 0.5rem;">
+        <span class="money-badge"><i class="fas fa-coins"></i> Доход от участия</span>
+        <span style="color: #aac0d8; font-size: 0.9rem;"><i class="fas fa-clock"></i> гибкий график</span>
+        <span style="color: #aac0d8; font-size: 0.9rem;"><i class="fas fa-rocket"></i> рост внутри команды</span>
+      </div>
+      <div style="margin-top: 1.2rem; background: rgba(0, 255, 200, 0.03); border-radius: 30px; padding: 0.5rem 1.2rem; border: 1px dashed rgba(0, 255, 200, 0.1);">
+        <i class="fas fa-tag" style="color: #00ffc8; margin-right: 8px;"></i>
+        <span style="color: #c8ddf5;">Напишите в Telegram, чтобы обсудить детали и присоединиться.</span>
+      </div>
+    </div>
+
+    <!-- Блок "сопровождение позже" -->
+    <div style="position: relative; z-index: 2; margin: 0.5rem 0 1rem;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.8rem;">
+        <span style="background: rgba(0, 255, 200, 0.03); padding: 0.4rem 1.6rem; border-radius: 60px; border: 1px solid rgba(0, 255, 200, 0.06);">
+          <i class="fas fa-clock" style="color: #00ffc8; margin-right: 8px;"></i>
+          <span style="color: #c0d8f0;">Сопровождение и детальный контент — <strong style="color: #d0ecff;">будут позже</strong></span>
+        </span>
+        <span style="color: #8aaac8; font-size: 0.95rem;">
+          <i class="fas fa-arrow-right"></i> следите за обновлениями
+        </span>
+      </div>
+    </div>
+
+    <!-- Категории товаров -->
+    <div class="future-goods">
+      <!-- Снаряжение -->
+      <div class="future-item fade-in delay-1">
+        <i class="fas fa-shield-alt"></i>
+        <h4>Броня</h4>
+        <p>любой класс</p>
+        <span style="display: inline-block; margin-top: 6px; font-size: 0.7rem; color: #00ffc8; opacity: 0.6;">скоро</span>
+      </div>
+      <div class="future-item fade-in delay-1">
+        <i class="fas fa-hard-hat"></i>
+        <h4>Шлем</h4>
+        <p>защита головы</p>
+        <span style="display: inline-block; margin-top: 6px; font-size: 0.7rem; color: #00ffc8; opacity: 0.6;">скоро</span>
+      </div>
+      <div class="future-item fade-in delay-1">
+        <i class="fas fa-backpack"></i>
+        <h4>Рюкзак</h4>
+        <p>любой класс</p>
+        <span style="display: inline-block; margin-top: 6px; font-size: 0.7rem; color: #00ffc8; opacity: 0.6;">скоро</span>
+      </div>
+
+      <!-- Оружие -->
+      <div class="future-item fade-in delay-2" style="flex: 1 1 220px;">
+        <i class="fas fa-crosshairs" style="margin-right: 4px;"></i>
+        <i class="fas fa-gun" style="margin-left: 4px;"></i>
+        <h4>Оружие</h4>
+        <p>МК14 · МГ3</p>
+        <span style="display: inline-block; margin-top: 6px; font-size: 0.7rem; color: #00ffc8; opacity: 0.6;">скоро</span>
+      </div>
+
+      <!-- Ивентовые -->
+      <div class="future-item fade-in delay-3">
+        <i class="fas fa-gem"></i>
+        <h4>Ивентовые</h4>
+        <p>эксклюзив · лимитка</p>
+        <span style="display: inline-block; margin-top: 6px; font-size: 0.7rem; color: #00ffc8; opacity: 0.6;">скоро</span>
+      </div>
+    </div>
+
+    <div class="future-note">
+      <i class="fas fa-upload"></i> Фотографии вещей из метро можно будет добавить позже — я помогу встроить.
+    </div>
+
+    <!-- Telegram -->
+    <div class="telegram-block">
+      <i class="fab fa-telegram-plane"></i>
+      <span class="telegram-label">Связь / вступление:</span>
+      <span class="telegram-handle">
+        <i class="fab fa-telegram"></i> @Mazzyx67
+      </span>
+      <button class="btn-copy" onclick="copyTelegram()">
+        <i class="fas fa-copy"></i> копировать
+      </button>
+    </div>
+
+    <!-- футер -->
+    <div class="metro-footer">
+      <div>
+        <i class="fas fa-shield-alt" style="color: #00ffc8; margin-right: 6px;"></i>
+        Метрошоп · премиум-команда
+      </div>
+      <div class="footer-badge">
+        <i class="fas fa-bolt"></i>
+        <span>@Mazzyx67</span>
+        <i class="fas fa-circle" style="font-size: 0.3rem; opacity: 0.2;"></i>
+        <span style="color: #6a8aa8;">2026</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyTelegram() {
+      const tg = '@Mazzyx67';
+      navigator.clipboard.writeText(tg).then(() => {
+        const btn = document.querySelector('.btn-copy');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> готово!';
+        btn.style.borderColor = '#00ffc8';
+        btn.style.background = 'rgba(0,255,200,0.15)';
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.style.borderColor = 'rgba(0, 255, 200, 0.25)';
+          btn.style.background = 'transparent';
+        }, 2000);
+      }).catch(() => {
+        alert('Нажмите на ник вручную: ' + tg);
+      });
+    }
+  </script>
+
+  <div style="margin-top: 1.5rem; font-size: 0.75rem; color: #6a8aa8; text-align: center; max-width: 500px; opacity: 0.5; letter-spacing: 0.3px; z-index: 1; position: relative;">
+    <i class="fas fa-chevron-down"></i>  премиум-хаб · готов к расширению
+  </div>
+</body>
+</html>
